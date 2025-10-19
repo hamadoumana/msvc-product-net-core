@@ -1,0 +1,44 @@
+version: '3.7'
+
+services:
+  dockerconfig-db:
+    image: postgres
+    restart: always
+    ports:
+      - '59565:5432'
+    environment:
+      POSTGRES_USER: SA
+      POSTGRES_PASSWORD: #localDockerPassword#
+      POSTGRES_DB: dev_dockerconfig
+    volumes:
+      - dockerconfig-data:/var/lib/postgresql/data
+
+  rmq-message-broker:
+    image: masstransit/rabbitmq
+    restart: always
+    ports:
+      - '59564:15672' # RabbitMQ Management UI
+      - '59563:5672' # RabbitMQ Broker
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+
+
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+#    port mappings: https://www.jaegertracing.io/docs/1.32/getting-started/
+    ports:
+      - "54958:5775/udp"
+      - "54957:6831/udp"
+      - "54959:6832/udp"
+      - "54960:5778"
+      - "54961:16686"
+      - "54962:14250"
+      - "54963:14268"
+      - "54964:14269"
+      - "54966:9411"
+
+        
+volumes:
+  # compose volumes marker - do not delete
+  dockerconfig-data:
