@@ -1,11 +1,11 @@
 namespace ApiProduct.Domain.DomainDirectory.Features;
 
-using SharedKernel.Messages;
+using System.Threading;
+using System.Threading.Tasks;
 using MassTransit;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using System.Threading;
-using System.Threading.Tasks;
+using SharedKernel.Messages;
 
 public static class ProductCreatedProducer
 {
@@ -21,6 +21,6 @@ public static class ProductCreatedProducer
                 // map content to message here
             };
             await publishEndpoint.Publish<ICreatedProductMessage>(message, cancellationToken);
-        }
+		}
     }
 }

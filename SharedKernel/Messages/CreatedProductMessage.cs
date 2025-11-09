@@ -16,7 +16,7 @@ public int Quantity { get; set; }
 
     public class CreatedProductMessage : ICreatedProductMessage
     {
-        public Guid ProductId { get; set; }
+public Guid ProductId { get; set; }
 
 public double Price { get; set; }
 
